@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="DW_DB"
+  DTS:DTSID="{144E8C88-D6F9-4A4E-8997-C87B408F163A}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=.\SQLDEV;Initial Catalog=ECommerce_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Load_Dimensions-{144E8C88-D6F9-4A4E-8997-C87B408F163A}LocalHost;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

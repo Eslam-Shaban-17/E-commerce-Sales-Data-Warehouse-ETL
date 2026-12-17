@@ -1,0 +1,13 @@
+# Raw datasets
+02_Source_Data/
+
+# Processed datasets
+data/processed/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/

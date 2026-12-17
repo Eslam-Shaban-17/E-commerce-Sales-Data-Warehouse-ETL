@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="Staging_DB"
+  DTS:DTSID="{DE617900-9F3B-4930-A334-54F29D2C1BD6}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=.\SQLDEV;Initial Catalog=ECommerce_Staging;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Load_Staging-{DE617900-9F3B-4930-A334-54F29D2C1BD6}LocalHost;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
