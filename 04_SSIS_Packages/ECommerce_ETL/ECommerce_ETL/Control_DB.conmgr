@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="Control_DB"
+  DTS:DTSID="{8B3455D5-B70C-4D7F-9D51-6C055E76CDF1}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=.\SQLDEV;Initial Catalog=ETL_Control;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Load_FactSales_Incremental-{8B3455D5-B70C-4D7F-9D51-6C055E76CDF1}.\SQLDEV.ETL_Control;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

@@ -11,3 +11,13 @@ venv/
 # IDE
 .vscode/
 .idea/
+
+# Visual Studio / SSIS generated
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Logs
+05_ETL_Logs/*

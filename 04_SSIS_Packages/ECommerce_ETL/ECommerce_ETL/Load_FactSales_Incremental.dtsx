@@ -1,0 +1,1829 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/21/2026 3:12:24 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-2KPKS69"
+  DTS:CreatorName="DESKTOP-2KPKS69\eslam"
+  DTS:DTSID="{2DE7C6D6-1BAD-4BE8-8E2A-62CE98474729}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5397.1"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Load_FactSales_Incremental"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{B8560BBB-B053-4E01-A41A-FD512095E548}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6FF05691-0DC6-4DB5-A073-083075E8CCBC}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LastLoadDate">
+      <DTS:VariableValue
+        DTS:DataType="7">1/1/1900</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Get Watermark"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{0D252422-A261-4830-935E-AD47C609D45D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Watermark"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8B3455D5-B70C-4D7F-9D51-6C055E76CDF1}"
+          SQLTask:SqlStatementSource="SELECT ISNULL(MAX(LastLoadDate), '1900-01-01') AS LastLoadDate&#xA;FROM ETL_Watermark&#xA;WHERE TableName = 'FactSales';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="LastLoadDate"
+            SQLTask:DtsVariableName="User::LastLoadDate" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load New FactSales"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{8F6E775C-0975-4601-A5B8-CF27FE101508}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load New FactSales"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load New FactSales\FactSales"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="FactSales"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactSales]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load New FactSales\FactSales.Connections[OleDbConnection]"
+                  connectionManagerID="{144E8C88-D6F9-4A4E-8997-C87B408F163A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_DB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[OrderID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="OrderID"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderID]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderID]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[OrderItemID]"
+                      cachedDataType="i4"
+                      cachedName="OrderItemID"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderItemID]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderItemID]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[Price]"
+                      cachedDataType="numeric"
+                      cachedName="Price"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Price]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[Price]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[FreightValue]"
+                      cachedDataType="numeric"
+                      cachedName="FreightValue"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[FreightValue]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[FreightValue]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[Quantity]"
+                      cachedDataType="i4"
+                      cachedName="Quantity"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[Quantity]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[TotalAmount]"
+                      cachedDataType="numeric"
+                      cachedName="TotalAmount"
+                      cachedPrecision="11"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[TotalAmount]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[TotalAmount]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[OrderStatus]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="OrderStatus"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderStatus]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderStatus]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[OrderPurchaseTimestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="OrderPurchaseTimestamp"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderPurchaseTimestamp]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderPurchaseTimestamp]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[OrderApprovedAt]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="OrderApprovedAt"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderApprovedAt]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderApprovedAt]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[OrderDeliveredTimestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="OrderDeliveredTimestamp"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderDeliveredTimestamp]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderDeliveredTimestamp]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[OrderEstimatedDelivery]"
+                      cachedDataType="dbDate"
+                      cachedName="OrderEstimatedDelivery"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderEstimatedDelivery]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderEstimatedDelivery]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[DeliveryDays]"
+                      cachedDataType="i4"
+                      cachedName="DeliveryDays"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[DeliveryDays]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[DeliveryDays]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[IsLateDelivery]"
+                      cachedDataType="bool"
+                      cachedName="IsLateDelivery"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[IsLateDelivery]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[IsLateDelivery]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\Load New FactSales\Lookup DateKey.Outputs[Lookup Match Output].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[CustomerKey]"
+                      cachedDataType="i4"
+                      cachedName="CustomerKey"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[CustomerKey]"
+                      lineageId="Package\Load New FactSales\Lookup CustomerKey.Outputs[Lookup Match Output].Columns[CustomerKey]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[ProductKey]"
+                      cachedDataType="i4"
+                      cachedName="ProductKey"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]"
+                      lineageId="Package\Load New FactSales\Lookup ProductKey.Outputs[Lookup Match Output].Columns[ProductKey]" />
+                    <inputColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].Columns[SellerKey]"
+                      cachedDataType="i4"
+                      cachedName="SellerKey"
+                      externalMetadataColumnId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[SellerKey]"
+                      lineageId="Package\Load New FactSales\Lookup SellerKey.Outputs[Lookup Match Output].Columns[SellerKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[SalesKey]"
+                      dataType="i8"
+                      name="SalesKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[CustomerKey]"
+                      dataType="i4"
+                      name="CustomerKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]"
+                      dataType="i4"
+                      name="ProductKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[SellerKey]"
+                      dataType="i4"
+                      name="SellerKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="OrderID" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderItemID]"
+                      dataType="i4"
+                      name="OrderItemID" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Price]"
+                      dataType="numeric"
+                      name="Price"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[FreightValue]"
+                      dataType="numeric"
+                      name="FreightValue"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]"
+                      dataType="i4"
+                      name="Quantity" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[TotalAmount]"
+                      dataType="numeric"
+                      name="TotalAmount"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="OrderStatus" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderPurchaseTimestamp]"
+                      dataType="dbTimeStamp"
+                      name="OrderPurchaseTimestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderApprovedAt]"
+                      dataType="dbTimeStamp"
+                      name="OrderApprovedAt" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderDeliveredTimestamp]"
+                      dataType="dbTimeStamp"
+                      name="OrderDeliveredTimestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderEstimatedDelivery]"
+                      dataType="dbDate"
+                      name="OrderEstimatedDelivery" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[DeliveryDays]"
+                      dataType="i4"
+                      name="DeliveryDays" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[IsLateDelivery]"
+                      dataType="bool"
+                      name="IsLateDelivery" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[CreatedDate]"
+                      dataType="dbTimeStamp"
+                      name="CreatedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input].ExternalColumns[ModifiedDate]"
+                      dataType="dbTimeStamp"
+                      name="ModifiedDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load New FactSales\FactSales.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load New FactSales\FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load New FactSales\Lookup CustomerKey"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup CustomerKey"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CustomerKey, CustomerID FROM DimCustomer WHERE IsCurrent = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT CustomerKey, CustomerID FROM DimCustomer WHERE IsCurrent = 1;) [refTable]
+where [refTable].[CustomerID] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="CustomerKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CustomerID" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[CustomerID]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load New FactSales\Lookup CustomerKey.Connections[OleDbConnection]"
+                  connectionManagerID="{144E8C88-D6F9-4A4E-8997-C87B408F163A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_DB]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load New FactSales\Lookup CustomerKey.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load New FactSales\Lookup CustomerKey.Inputs[Lookup Input].Columns[CustomerID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CustomerID"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[CustomerID]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">CustomerID</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load New FactSales\Lookup CustomerKey.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load New FactSales\Lookup CustomerKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load New FactSales\Lookup CustomerKey.Outputs[Lookup Match Output].Columns[CustomerKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load New FactSales\Lookup CustomerKey.Outputs[Lookup Match Output].Columns[CustomerKey]"
+                      name="CustomerKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">CustomerKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load New FactSales\Lookup CustomerKey.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load New FactSales\Lookup CustomerKey.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load New FactSales\Lookup CustomerKey.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load New FactSales\Lookup CustomerKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load New FactSales\Lookup CustomerKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Lookup CustomerKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Lookup CustomerKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Lookup CustomerKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load New FactSales\Lookup DateKey"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup DateKey"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DateKey, FullDate FROM DimDate;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT DateKey, FullDate FROM DimDate;) [refTable]
+where [refTable].[FullDate] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FullDate" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[PurchaseDate]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load New FactSales\Lookup DateKey.Connections[OleDbConnection]"
+                  connectionManagerID="{144E8C88-D6F9-4A4E-8997-C87B408F163A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_DB]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load New FactSales\Lookup DateKey.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load New FactSales\Lookup DateKey.Inputs[Lookup Input].Columns[PurchaseDate]"
+                      cachedDataType="dbDate"
+                      cachedName="PurchaseDate"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[PurchaseDate]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">FullDate</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load New FactSales\Lookup DateKey.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load New FactSales\Lookup DateKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load New FactSales\Lookup DateKey.Outputs[Lookup Match Output].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load New FactSales\Lookup DateKey.Outputs[Lookup Match Output].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DateKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load New FactSales\Lookup DateKey.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load New FactSales\Lookup DateKey.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load New FactSales\Lookup DateKey.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load New FactSales\Lookup DateKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load New FactSales\Lookup DateKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Lookup DateKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Lookup DateKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Lookup DateKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load New FactSales\Lookup ProductKey"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup ProductKey"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ProductKey, ProductID FROM DimProduct WHERE IsCurrent = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT ProductKey, ProductID FROM DimProduct WHERE IsCurrent = 1;) [refTable]
+where [refTable].[ProductID] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ProductKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ProductID" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[ProductID]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load New FactSales\Lookup ProductKey.Connections[OleDbConnection]"
+                  connectionManagerID="{144E8C88-D6F9-4A4E-8997-C87B408F163A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_DB]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load New FactSales\Lookup ProductKey.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load New FactSales\Lookup ProductKey.Inputs[Lookup Input].Columns[ProductID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ProductID"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[ProductID]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ProductID</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load New FactSales\Lookup ProductKey.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load New FactSales\Lookup ProductKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load New FactSales\Lookup ProductKey.Outputs[Lookup Match Output].Columns[ProductKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load New FactSales\Lookup ProductKey.Outputs[Lookup Match Output].Columns[ProductKey]"
+                      name="ProductKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ProductKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load New FactSales\Lookup ProductKey.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load New FactSales\Lookup ProductKey.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load New FactSales\Lookup ProductKey.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load New FactSales\Lookup ProductKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load New FactSales\Lookup ProductKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Lookup ProductKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Lookup ProductKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Lookup ProductKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load New FactSales\Lookup SellerKey"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup SellerKey"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT SellerKey, SellerID FROM DimSeller;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT SellerKey, SellerID FROM DimSeller;) [refTable]
+where [refTable].[SellerID] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="SellerKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="SellerID" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[SellerID]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load New FactSales\Lookup SellerKey.Connections[OleDbConnection]"
+                  connectionManagerID="{144E8C88-D6F9-4A4E-8997-C87B408F163A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_DB]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load New FactSales\Lookup SellerKey.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load New FactSales\Lookup SellerKey.Inputs[Lookup Input].Columns[SellerID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SellerID"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[SellerID]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">SellerID</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load New FactSales\Lookup SellerKey.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load New FactSales\Lookup SellerKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load New FactSales\Lookup SellerKey.Outputs[Lookup Match Output].Columns[SellerKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load New FactSales\Lookup SellerKey.Outputs[Lookup Match Output].Columns[SellerKey]"
+                      name="SellerKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">SellerKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load New FactSales\Lookup SellerKey.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load New FactSales\Lookup SellerKey.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load New FactSales\Lookup SellerKey.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load New FactSales\Lookup SellerKey.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load New FactSales\Lookup SellerKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Lookup SellerKey.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Lookup SellerKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Lookup SellerKey.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load New FactSales\Staging Order Items"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Staging Order Items"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CAST(oi.order_id    AS VARCHAR(50)) AS OrderID,
+    TRY_CAST(oi.order_item_id AS INT)   AS OrderItemID,
+    CAST(o.customer_id  AS VARCHAR(50)) AS CustomerID,
+    CAST(oi.product_id  AS VARCHAR(50)) AS ProductID,
+    CAST(oi.seller_id   AS VARCHAR(50)) AS SellerID,
+
+    CAST(TRY_CAST(o.order_purchase_timestamp AS DATETIME) AS DATE) AS PurchaseDate,
+
+    TRY_CAST(oi.price         AS DECIMAL(10,2)) AS Price,
+    TRY_CAST(oi.freight_value AS DECIMAL(10,2)) AS FreightValue,
+    CAST(1 AS INT) AS Quantity,
+    TRY_CAST(oi.price AS DECIMAL(10,2)) + TRY_CAST(oi.freight_value AS DECIMAL(10,2)) AS TotalAmount,
+
+    CAST(o.order_status AS VARCHAR(20)) AS OrderStatus,
+    TRY_CAST(o.order_purchase_timestamp AS DATETIME)                      AS OrderPurchaseTimestamp,
+    TRY_CAST(NULLIF(o.order_approved_at, '') AS DATETIME)                 AS OrderApprovedAt,
+    TRY_CAST(NULLIF(o.order_delivered_customer_date, '') AS DATETIME)     AS OrderDeliveredTimestamp,
+    CAST(TRY_CAST(NULLIF(o.order_estimated_delivery_date, '') AS DATETIME) AS DATE) AS OrderEstimatedDelivery,
+
+    DATEDIFF(DAY,
+             TRY_CAST(o.order_purchase_timestamp AS DATETIME),
+             TRY_CAST(NULLIF(o.order_delivered_customer_date, '') AS DATETIME)) AS DeliveryDays,
+
+    CAST(CASE
+        WHEN NULLIF(o.order_delivered_customer_date, '') IS NULL THEN NULL
+        WHEN TRY_CAST(o.order_delivered_customer_date AS DATETIME)
+           &gt; TRY_CAST(o.order_estimated_delivery_date AS DATETIME) THEN 1
+        ELSE 0
+    END AS BIT) AS IsLateDelivery
+
+FROM Staging_OrderItems oi
+JOIN Staging_Orders o ON o.order_id = oi.order_id
+WHERE TRY_CAST(o.order_purchase_timestamp AS DATETIME) &gt; ?;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"Parameter0:Input",{6FF05691-0DC6-4DB5-A073-083075E8CCBC};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load New FactSales\Staging Order Items.Connections[OleDbConnection]"
+                  connectionManagerID="{DE617900-9F3B-4930-A334-54F29D2C1BD6}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Staging_DB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderID]"
+                      length="50"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderID]"
+                      name="OrderID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderItemID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderItemID]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderItemID]"
+                      name="OrderItemID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      length="50"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      name="CustomerID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[ProductID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[ProductID]"
+                      length="50"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[ProductID]"
+                      name="ProductID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[SellerID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[SellerID]"
+                      length="50"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[SellerID]"
+                      name="SellerID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[PurchaseDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[PurchaseDate]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[PurchaseDate]"
+                      name="PurchaseDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[Price]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[Price]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[Price]"
+                      name="Price"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[FreightValue]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[FreightValue]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[FreightValue]"
+                      name="FreightValue"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[Quantity]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[Quantity]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[Quantity]"
+                      name="Quantity"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[TotalAmount]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[TotalAmount]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[TotalAmount]"
+                      name="TotalAmount"
+                      precision="11"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderStatus]"
+                      length="20"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderStatus]"
+                      name="OrderStatus"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderPurchaseTimestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderPurchaseTimestamp]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderPurchaseTimestamp]"
+                      name="OrderPurchaseTimestamp"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderApprovedAt]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderApprovedAt]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderApprovedAt]"
+                      name="OrderApprovedAt"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderDeliveredTimestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderDeliveredTimestamp]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderDeliveredTimestamp]"
+                      name="OrderDeliveredTimestamp"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderEstimatedDelivery]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderEstimatedDelivery]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[OrderEstimatedDelivery]"
+                      name="OrderEstimatedDelivery"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[DeliveryDays]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[DeliveryDays]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[DeliveryDays]"
+                      name="DeliveryDays"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[IsLateDelivery]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[IsLateDelivery]"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].Columns[IsLateDelivery]"
+                      name="IsLateDelivery"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="OrderID" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderItemID]"
+                      dataType="i4"
+                      name="OrderItemID" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CustomerID" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[ProductID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[SellerID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SellerID" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[PurchaseDate]"
+                      dataType="dbDate"
+                      name="PurchaseDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[Price]"
+                      dataType="numeric"
+                      name="Price"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[FreightValue]"
+                      dataType="numeric"
+                      name="FreightValue"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[Quantity]"
+                      dataType="i4"
+                      name="Quantity" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[TotalAmount]"
+                      dataType="numeric"
+                      name="TotalAmount"
+                      precision="11"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="OrderStatus" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderPurchaseTimestamp]"
+                      dataType="dbTimeStamp"
+                      name="OrderPurchaseTimestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderApprovedAt]"
+                      dataType="dbTimeStamp"
+                      name="OrderApprovedAt" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderDeliveredTimestamp]"
+                      dataType="dbTimeStamp"
+                      name="OrderDeliveredTimestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[OrderEstimatedDelivery]"
+                      dataType="dbDate"
+                      name="OrderEstimatedDelivery" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[DeliveryDays]"
+                      dataType="i4"
+                      name="DeliveryDays" />
+                    <externalMetadataColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output].ExternalColumns[IsLateDelivery]"
+                      dataType="bool"
+                      name="IsLateDelivery" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderID]"
+                      name="OrderID" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderItemID]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderItemID]"
+                      name="OrderItemID" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      name="CustomerID" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[ProductID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[ProductID]"
+                      name="ProductID" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[SellerID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[SellerID]"
+                      name="SellerID" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[PurchaseDate]"
+                      dataType="dbDate"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[PurchaseDate]"
+                      name="PurchaseDate" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[Price]"
+                      dataType="numeric"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[Price]"
+                      name="Price"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[FreightValue]"
+                      dataType="numeric"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[FreightValue]"
+                      name="FreightValue"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[Quantity]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[Quantity]"
+                      name="Quantity" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[TotalAmount]"
+                      dataType="numeric"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[TotalAmount]"
+                      name="TotalAmount"
+                      precision="11"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderStatus]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderStatus]"
+                      name="OrderStatus" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderPurchaseTimestamp]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderPurchaseTimestamp]"
+                      name="OrderPurchaseTimestamp" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderApprovedAt]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderApprovedAt]"
+                      name="OrderApprovedAt" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderDeliveredTimestamp]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderDeliveredTimestamp]"
+                      name="OrderDeliveredTimestamp" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderEstimatedDelivery]"
+                      dataType="dbDate"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[OrderEstimatedDelivery]"
+                      name="OrderEstimatedDelivery" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[DeliveryDays]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[DeliveryDays]"
+                      name="DeliveryDays" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[IsLateDelivery]"
+                      dataType="bool"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[IsLateDelivery]"
+                      name="IsLateDelivery" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load New FactSales.Paths[Lookup Match Output]"
+              endId="Package\Load New FactSales\FactSales.Inputs[OLE DB Destination Input]"
+              name="Lookup Match Output"
+              startId="Package\Load New FactSales\Lookup SellerKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load New FactSales.Paths[Lookup Match Output1]"
+              endId="Package\Load New FactSales\Lookup SellerKey.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load New FactSales\Lookup ProductKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load New FactSales.Paths[Lookup Match Output2]"
+              endId="Package\Load New FactSales\Lookup ProductKey.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load New FactSales\Lookup CustomerKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load New FactSales.Paths[Lookup Match Output3]"
+              endId="Package\Load New FactSales\Lookup CustomerKey.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load New FactSales\Lookup DateKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load New FactSales.Paths[OLE DB Source Output]"
+              endId="Package\Load New FactSales\Lookup DateKey.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load New FactSales\Staging Order Items.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Watermark"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{1FDE2F4E-1E75-4F68-B667-9E8087ECB933}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Watermark"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8B3455D5-B70C-4D7F-9D51-6C055E76CDF1}"
+          SQLTask:SqlStatementSource="UPDATE ETL_Watermark&#xA;SET LastLoadDate = (SELECT MAX(OrderPurchaseTimestamp) FROM ECommerce_DW.dbo.FactSales)&#xA;WHERE TableName = 'FactSales';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{6C4F34C5-4223-4719-9886-AB328DA359EF}"
+      DTS:From="Package\Get Watermark"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load New FactSales" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{4DB971FA-FBE5-40A3-A13C-7843B4D5A46D}"
+      DTS:From="Package\Load New FactSales"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Update Watermark" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Get Watermark"
+          TopLeft="134.285714571573,39.7647058474976" />
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\Load New FactSales"
+          TopLeft="127.142857413511,162.882352798404" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="211.114285992542,81.3647058474976">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,81.5176469509061"
+              Start="0,0"
+              End="0,74.0176469509061">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,74.0176469509061" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\Update Watermark"
+          TopLeft="134.285714571573,254.647058600321" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="215.514285992542,204.482352798404">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.1647058019176"
+              Start="0,0"
+              End="0,42.6647058019176">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.6647058019176" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load New FactSales">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\Load New FactSales\Lookup DateKey"
+          TopLeft="578.650794754865,60" />
+        <NodeLayout
+          Size="187.2,41.6"
+          Id="Package\Load New FactSales\Lookup SellerKey"
+          TopLeft="280.000000468322,291.875816790216" />
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\Load New FactSales\Lookup CustomerKey"
+          TopLeft="451.849207171643,138.820261370134" />
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\Load New FactSales\Lookup ProductKey"
+          TopLeft="365.317460967401,210.39215673092" />
+        <NodeLayout
+          Size="173.6,41.6"
+          Id="Package\Load New FactSales\Staging Order Items"
+          TopLeft="149.444444634848,63.2287581671045" />
+        <NodeLayout
+          Size="122.4,41.6"
+          Id="Package\Load New FactSales\FactSales"
+          TopLeft="60,328.423529191908" />
+        <EdgeLayout
+          Id="Package\Load New FactSales.Paths[OLE DB Source Output]"
+          TopLeft="323.044444634848,82.4143790835522">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="255.606350120017,0"
+              Start="0,0"
+              End="248.106350120017,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="248.106350120017,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load New FactSales.Paths[Lookup Match Output]"
+          TopLeft="280.000000468322,312.675816790216">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-97.6000004683223,36.5477124016924"
+              Start="0,0"
+              End="-90.1000004683223,36.5477124016924">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-44.8000002341611,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-44.8000002341611,0"
+                    Point2="-48.8000002341611,0"
+                    Point3="-48.8000002341611,4" />
+                  <mssgle:LineSegment
+                    End="-48.8000002341611,32.5477124016924" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-48.8000002341611,32.5477124016924"
+                    Point2="-48.8000002341611,36.5477124016924"
+                    Point3="-52.8000002341611,36.5477124016924" />
+                  <mssgle:LineSegment
+                    End="-90.1000004683223,36.5477124016924" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-96.9913869529111,-17.609375,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load New FactSales.Paths[Lookup Match Output1]"
+          TopLeft="449.717460967401,251.99215673092">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-76.1174604990787,39.8836600592954"
+              Start="0,0"
+              End="-76.1174604990787,32.3836600592954">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.9418300296477" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.9418300296477"
+                    Point2="0,19.9418300296477"
+                    Point3="-4,19.9418300296477" />
+                  <mssgle:LineSegment
+                    End="-72.1174604990787,19.9418300296477" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-72.1174604990787,19.9418300296477"
+                    Point2="-76.1174604990787,19.9418300296477"
+                    Point3="-76.1174604990787,23.9418300296477" />
+                  <mssgle:LineSegment
+                    End="-76.1174604990787,32.3836600592954" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-86.2501169682893,24.9418300296477,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load New FactSales.Paths[Lookup Match Output2]"
+          TopLeft="540.649207171643,180.420261370134">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-90.9317462042414,29.971895360786"
+              Start="0,0"
+              End="-90.9317462042414,22.471895360786">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.985947680393" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.985947680393"
+                    Point2="0,14.985947680393"
+                    Point3="-4,14.985947680393" />
+                  <mssgle:LineSegment
+                    End="-86.9317462042414,14.985947680393" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-86.9317462042414,14.985947680393"
+                    Point2="-90.9317462042414,14.985947680393"
+                    Point3="-90.9317462042414,18.985947680393" />
+                  <mssgle:LineSegment
+                    End="-90.9317462042414,22.471895360786" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-93.6572598208707,19.985947680393,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load New FactSales.Paths[Lookup Match Output3]"
+          TopLeft="656.250794754865,101.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-115.601587583222,37.2202613701344"
+              Start="0,0"
+              End="-115.601587583222,29.7202613701344">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.6101306850672" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.6101306850672"
+                    Point2="0,18.6101306850672"
+                    Point3="-4,18.6101306850672" />
+                  <mssgle:LineSegment
+                    End="-111.601587583222,18.6101306850672" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-111.601587583222,18.6101306850672"
+                    Point2="-115.601587583222,18.6101306850672"
+                    Point3="-115.601587583222,22.6101306850672" />
+                  <mssgle:LineSegment
+                    End="-115.601587583222,29.7202613701344" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-105.992180510361,23.6101306850672,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load New FactSales\Staging Order Items">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

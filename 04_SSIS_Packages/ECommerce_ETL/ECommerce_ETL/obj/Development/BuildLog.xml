@@ -2,7 +2,7 @@
 <BuildLog xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ProjectInfo>
     <Name>ECommerce_ETL</Name>
-    <LastWriteTime>2026-12-15T19:00:28.3860564Z</LastWriteTime>
+    <LastWriteTime>2026-12-21T16:27:04.9726369Z</LastWriteTime>
     <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
   </ProjectInfo>
   <LastBuildInfos>
@@ -19,6 +19,21 @@
     <ProjectBuildItemInfo>
       <Name>Load_FactSales.dtsx</Name>
       <LastWriteTime>2026-12-15T19:00:26.2118865Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Load_DimProduct_SCD2.dtsx</Name>
+      <LastWriteTime>2026-12-19T15:15:37.5693309Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Master_Package.dtsx</Name>
+      <LastWriteTime>2026-12-20T14:17:50.5839334Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Load_FactSales_Incremental.dtsx</Name>
+      <LastWriteTime>2026-12-21T16:26:23.157321Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
   </LastBuildInfos>

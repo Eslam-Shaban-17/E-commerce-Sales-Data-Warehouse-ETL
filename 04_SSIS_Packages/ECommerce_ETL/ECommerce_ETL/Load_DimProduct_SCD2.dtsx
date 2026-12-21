@@ -1,0 +1,2508 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/17/2026 7:12:27 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-2KPKS69"
+  DTS:CreatorName="DESKTOP-2KPKS69\eslam"
+  DTS:DTSID="{EA13DD50-9CF1-4E7D-8B64-1BD87D7A60F0}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5397.1"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Load_DimProduct_SCD2"
+  DTS:PackageType="5"
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{889F7BB5-DF0E-4335-95AE-EB7456C1A814}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SCD2 DimProduct"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{AD9B387F-3F7D-4240-88B5-91F56442325D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SCD2 DimProduct"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\SCD2 DimProduct\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\SCD2 DimProduct\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Derived Column.Inputs[Derived Column Input].Columns[IsCurrent]"
+                      cachedDataType="bool"
+                      cachedName="IsCurrent"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[IsCurrent]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_BOOL)("0")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_BOOL)("0")</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SCD2 DimProduct\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\SCD2 DimProduct\Derived Column.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SCD2 DimProduct\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\SCD2 DimProduct\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SCD2 DimProduct\Derived Column 1"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\SCD2 DimProduct\Derived Column 1.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Derived Column 1.Inputs[Derived Column Input].Columns[IsCurrent]"
+                      cachedDataType="bool"
+                      cachedName="IsCurrent"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[IsCurrent]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_BOOL)("1")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_BOOL)("1")</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SCD2 DimProduct\Derived Column 1.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\SCD2 DimProduct\Derived Column 1.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SCD2 DimProduct\Derived Column 1.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\SCD2 DimProduct\Derived Column 1.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SCD2 DimProduct\Insert Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Insert Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimProduct]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SCD2 DimProduct\Insert Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{144E8C88-D6F9-4A4E-8997-C87B408F163A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_DB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[ProductID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ProductID"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductID]"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductID]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[ProductCategory]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductCategory"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductCategory]"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductCategory]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[ProductCategoryPortuguese]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductCategoryPortuguese"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductCategoryPortuguese]"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductCategoryPortuguese]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[ProductWeightGrams]"
+                      cachedDataType="i4"
+                      cachedName="ProductWeightGrams"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductWeightGrams]"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductWeightGrams]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[ProductLengthCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductLengthCM"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductLengthCM]"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductLengthCM]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[ProductHeightCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductHeightCM"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductHeightCM]"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductHeightCM]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[ProductWidthCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductWidthCM"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductWidthCM]"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductWidthCM]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[ProductPhotosQty]"
+                      cachedDataType="i4"
+                      cachedName="ProductPhotosQty"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductPhotosQty]"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductPhotosQty]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[EffectiveDate]"
+                      cachedDataType="dbDate"
+                      cachedName="EffectiveDate"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveDate]"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[EffectiveDate]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[ExpirationDate]"
+                      cachedDataType="dbDate"
+                      cachedName="ExpirationDate"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ExpirationDate]"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ExpirationDate]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].Columns[IsCurrent]"
+                      cachedDataType="bool"
+                      cachedName="IsCurrent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[IsCurrent]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]"
+                      dataType="i4"
+                      name="ProductKey" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductCategory]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductCategory" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductCategoryPortuguese]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductCategoryPortuguese" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductWeightGrams]"
+                      dataType="i4"
+                      name="ProductWeightGrams" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductLengthCM]"
+                      dataType="i4"
+                      name="ProductLengthCM" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductHeightCM]"
+                      dataType="i4"
+                      name="ProductHeightCM" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductWidthCM]"
+                      dataType="i4"
+                      name="ProductWidthCM" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductPhotosQty]"
+                      dataType="i4"
+                      name="ProductPhotosQty" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveDate]"
+                      dataType="dbDate"
+                      name="EffectiveDate" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ExpirationDate]"
+                      dataType="dbDate"
+                      name="ExpirationDate" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
+                      dataType="bool"
+                      name="IsCurrent" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[CreatedDate]"
+                      dataType="dbTimeStamp"
+                      name="CreatedDate" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ModifiedDate]"
+                      dataType="dbTimeStamp"
+                      name="ModifiedDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SCD2 DimProduct\Insert Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SCD2 DimProduct\OLE DB Command"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="OLE DB Command"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimProduct] SET [IsCurrent] = ? WHERE [ProductID] = ? AND [IsCurrent] = '1'</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SCD2 DimProduct\OLE DB Command.Connections[OleDbConnection]"
+                  connectionManagerID="{144E8C88-D6F9-4A4E-8997-C87B408F163A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_DB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\SCD2 DimProduct\OLE DB Command.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command.Inputs[OLE DB Command Input].Columns[IsCurrent]"
+                      cachedDataType="bool"
+                      cachedName="IsCurrent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[IsCurrent]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command.Inputs[OLE DB Command Input].Columns[ProductID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ProductID"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductID]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="bool"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SCD2 DimProduct\OLE DB Command.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\SCD2 DimProduct\OLE DB Command.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SCD2 DimProduct\OLE DB Command.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\SCD2 DimProduct\OLE DB Command.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SCD2 DimProduct\OLE DB Command 1"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="OLE DB Command 1"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimProduct] SET [EffectiveDate] = ?,[ExpirationDate] = ?,[IsCurrent] = ?,[ProductCategory] = ?,[ProductCategoryPortuguese] = ?,[ProductHeightCM] = ?,[ProductLengthCM] = ?,[ProductPhotosQty] = ?,[ProductWeightGrams] = ?,[ProductWidthCM] = ? WHERE [ProductID] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SCD2 DimProduct\OLE DB Command 1.Connections[OleDbConnection]"
+                  connectionManagerID="{144E8C88-D6F9-4A4E-8997-C87B408F163A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_DB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[EffectiveDate]"
+                      cachedDataType="dbDate"
+                      cachedName="EffectiveDate"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[EffectiveDate]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[ExpirationDate]"
+                      cachedDataType="dbDate"
+                      cachedName="ExpirationDate"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ExpirationDate]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[IsCurrent]"
+                      cachedDataType="bool"
+                      cachedName="IsCurrent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[IsCurrent]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[ProductCategory]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductCategory"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategory]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[ProductCategoryPortuguese]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductCategoryPortuguese"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategoryPortuguese]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[ProductHeightCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductHeightCM"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductHeightCM]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[ProductID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ProductID"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_10]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductID]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[ProductLengthCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductLengthCM"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductLengthCM]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[ProductPhotosQty]"
+                      cachedDataType="i4"
+                      cachedName="ProductPhotosQty"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductPhotosQty]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[ProductWeightGrams]"
+                      cachedDataType="i4"
+                      cachedName="ProductWeightGrams"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_8]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWeightGrams]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[ProductWidthCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductWidthCM"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_9]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWidthCM]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="dbDate"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="dbDate"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="bool"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Param_4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      dataType="i4"
+                      name="Param_5">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      dataType="i4"
+                      name="Param_6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      dataType="i4"
+                      name="Param_7">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_8]"
+                      dataType="i4"
+                      name="Param_8">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_9]"
+                      dataType="i4"
+                      name="Param_9">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_10]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Param_10">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SCD2 DimProduct\OLE DB Command 1.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SCD2 DimProduct\OLE DB Command 1.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\OLE DB Command 1.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 1.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\OLE DB Command 1.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SCD2 DimProduct\OLE DB Command 2"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="OLE DB Command 2"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimProduct] SET [ProductHeightCM] = ?,[ProductLengthCM] = ?,[ProductWeightGrams] = ?,[ProductWidthCM] = ? WHERE [ProductID] = ? AND [IsCurrent] = '1'</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SCD2 DimProduct\OLE DB Command 2.Connections[OleDbConnection]"
+                  connectionManagerID="{144E8C88-D6F9-4A4E-8997-C87B408F163A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_DB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].Columns[ProductHeightCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductHeightCM"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductHeightCM]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].Columns[ProductID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ProductID"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductID]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].Columns[ProductLengthCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductLengthCM"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductLengthCM]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].Columns[ProductWeightGrams]"
+                      cachedDataType="i4"
+                      cachedName="ProductWeightGrams"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWeightGrams]" />
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].Columns[ProductWidthCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductWidthCM"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWidthCM]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="i4"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="i4"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="i4"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      dataType="i4"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Param_4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SCD2 DimProduct\OLE DB Command 2.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SCD2 DimProduct\OLE DB Command 2.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 2.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\OLE DB Command 2.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\OLE DB Command 2.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\OLE DB Command 2.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SCD2 DimProduct\SCD ProductCategory"
+              componentClassID="Microsoft.SCD"
+              contactInfo="Slowly Changing Dimension;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Updates a SQL Server Analysis Services data warehouse dimension. Update dimension records that are already present and  insert dimension records that aren't. For example, update the DimProduct table of the AdventureWorksDW OLAP database with data from the Products table in the AdventureWorks OLTP database."
+              name="SCD ProductCategory"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SELECT statement used to create a schema rowset."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [IsCurrent], [ProductCategory], [ProductCategoryPortuguese], [ProductHeightCM], [ProductID], [ProductLengthCM], [ProductWeightGrams], [ProductWidthCM] FROM [dbo].[DimProduct]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the WHERE clause in the SELECT statement that selects the current row among rows with identical business keys."
+                  name="CurrentRowWhere">[IsCurrent] = '1'</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether historical attribute updates are directed to the transformation output for changing attribute updates."
+                  name="UpdateChangingAttributeHistory">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the transformation fails when columns with fixed attributes contain changes."
+                  name="FailOnFixedAttributeChange">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the column name for the inferred member."
+                  name="InferredMemberIndicator"></property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether inferred member updates are detected."
+                  name="EnableInferredMember">true</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the transformation fails when a lookup of an existing record fails."
+                  name="FailOnLookupFailure">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies that all rows in the input are new or the transformation detects the change type."
+                  name="IncomingRowChangeType"
+                  typeConverter="IncomingRowChangeType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SCD2 DimProduct\SCD ProductCategory.Connections[LookupConnection]"
+                  connectionManagerID="{144E8C88-D6F9-4A4E-8997-C87B408F163A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW_DB]"
+                  description="Defines the connection to use for lookups in the dimension table"
+                  name="LookupConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input]"
+                  name="Slowly Changing Dimension Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].Columns[ProductCategory]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductCategory"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductCategory]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategory]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].Columns[ProductCategoryPortuguese]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductCategoryPortuguese"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductCategoryPortuguese]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategoryPortuguese]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].Columns[ProductHeightCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductHeightCM"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductHeightCM]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductHeightCM]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].Columns[ProductID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ProductID"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductID]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductID]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].Columns[ProductLengthCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductLengthCM"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductLengthCM]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductLengthCM]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].Columns[ProductWeightGrams]"
+                      cachedDataType="i4"
+                      cachedName="ProductWeightGrams"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductWeightGrams]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWeightGrams]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].Columns[ProductWidthCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductWidthCM"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductWidthCM]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWidthCM]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[IsCurrent]"
+                      dataType="bool"
+                      name="IsCurrent" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductCategory]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductCategory" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductCategoryPortuguese]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductCategoryPortuguese" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductHeightCM]"
+                      dataType="i4"
+                      name="ProductHeightCM" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductLengthCM]"
+                      dataType="i4"
+                      name="ProductLengthCM" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductWeightGrams]"
+                      dataType="i4"
+                      name="ProductWeightGrams" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input].ExternalColumns[ProductWidthCM]"
+                      dataType="i4"
+                      name="ProductWidthCM" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SCD2 DimProduct\SCD ProductCategory.Outputs[Unchanged Output]"
+                  description="Unchanged rows"
+                  exclusionGroup="1"
+                  name="Unchanged Output"
+                  synchronousInputId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SCD2 DimProduct\SCD ProductCategory.Outputs[New Output]"
+                  description="New rows"
+                  exclusionGroup="1"
+                  name="New Output"
+                  synchronousInputId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SCD2 DimProduct\SCD ProductCategory.Outputs[Fixed Attribute Output]"
+                  description="Rows with changes in columns tagged FixedAttribute"
+                  exclusionGroup="1"
+                  name="Fixed Attribute Output"
+                  synchronousInputId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SCD2 DimProduct\SCD ProductCategory.Outputs[Changing Attribute Updates Output]"
+                  description="These rows contain new information for ChangingAttribute (Type 1) column changes"
+                  exclusionGroup="1"
+                  name="Changing Attribute Updates Output"
+                  synchronousInputId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SCD2 DimProduct\SCD ProductCategory.Outputs[Historical Attribute Inserts Output]"
+                  description="HistoricalAttribute (Type 2) changes result in these new rows"
+                  exclusionGroup="2"
+                  name="Historical Attribute Inserts Output"
+                  synchronousInputId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\SCD2 DimProduct\SCD ProductCategory.Outputs[Inferred Member Updates Output]"
+                  description="Information to update unpopulated initial dimension row"
+                  exclusionGroup="1"
+                  name="Inferred Member Updates Output"
+                  synchronousInputId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SCD2 DimProduct\Staging Products"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Staging Products"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CAST(p.product_id AS VARCHAR(50)) AS ProductID,
+    CAST(COALESCE(NULLIF(t.product_category_name_english, ''),
+                  NULLIF(p.product_category_name, ''),
+                  'unknown') AS VARCHAR(100)) AS ProductCategory,
+    CAST(NULLIF(p.product_category_name, '') AS VARCHAR(100)) AS ProductCategoryPortuguese,
+    TRY_CAST(p.product_weight_g   AS INT) AS ProductWeightGrams,
+    TRY_CAST(p.product_length_cm  AS INT) AS ProductLengthCM,
+    TRY_CAST(p.product_height_cm  AS INT) AS ProductHeightCM,
+    TRY_CAST(p.product_width_cm   AS INT) AS ProductWidthCM,
+    TRY_CAST(p.product_photos_qty AS INT) AS ProductPhotosQty,
+    CAST(GETDATE() AS DATE) AS EffectiveDate,
+    CAST('9999-12-31' AS DATE) AS ExpirationDate,
+    CAST(1 AS BIT) AS IsCurrent
+FROM Staging_Products p
+LEFT JOIN Staging_CategoryTranslation t
+       ON t.product_category_name = p.product_category_name;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SCD2 DimProduct\Staging Products.Connections[OleDbConnection]"
+                  connectionManagerID="{DE617900-9F3B-4930-A334-54F29D2C1BD6}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Staging_DB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductID]"
+                      length="50"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductID]"
+                      name="ProductID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategory]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductCategory]"
+                      length="100"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategory]"
+                      name="ProductCategory"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategoryPortuguese]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductCategoryPortuguese]"
+                      length="100"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategoryPortuguese]"
+                      name="ProductCategoryPortuguese"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWeightGrams]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductWeightGrams]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWeightGrams]"
+                      name="ProductWeightGrams"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductLengthCM]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductLengthCM]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductLengthCM]"
+                      name="ProductLengthCM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductHeightCM]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductHeightCM]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductHeightCM]"
+                      name="ProductHeightCM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWidthCM]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductWidthCM]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWidthCM]"
+                      name="ProductWidthCM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductPhotosQty]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductPhotosQty]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductPhotosQty]"
+                      name="ProductPhotosQty"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[EffectiveDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[EffectiveDate]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[EffectiveDate]"
+                      name="EffectiveDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ExpirationDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ExpirationDate]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ExpirationDate]"
+                      name="ExpirationDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[IsCurrent]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[IsCurrent]"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[IsCurrent]"
+                      name="IsCurrent"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductCategory]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductCategory" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductCategoryPortuguese]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ProductCategoryPortuguese" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductWeightGrams]"
+                      dataType="i4"
+                      name="ProductWeightGrams" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductLengthCM]"
+                      dataType="i4"
+                      name="ProductLengthCM" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductHeightCM]"
+                      dataType="i4"
+                      name="ProductHeightCM" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductWidthCM]"
+                      dataType="i4"
+                      name="ProductWidthCM" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ProductPhotosQty]"
+                      dataType="i4"
+                      name="ProductPhotosQty" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[EffectiveDate]"
+                      dataType="dbDate"
+                      name="EffectiveDate" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[ExpirationDate]"
+                      dataType="dbDate"
+                      name="ExpirationDate" />
+                    <externalMetadataColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].ExternalColumns[IsCurrent]"
+                      dataType="bool"
+                      name="IsCurrent" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductID]"
+                      name="ProductID" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductCategory]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductCategory]"
+                      name="ProductCategory" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductCategoryPortuguese]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductCategoryPortuguese]"
+                      name="ProductCategoryPortuguese" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductWeightGrams]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductWeightGrams]"
+                      name="ProductWeightGrams" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductLengthCM]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductLengthCM]"
+                      name="ProductLengthCM" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductHeightCM]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductHeightCM]"
+                      name="ProductHeightCM" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductWidthCM]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductWidthCM]"
+                      name="ProductWidthCM" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductPhotosQty]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ProductPhotosQty]"
+                      name="ProductPhotosQty" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[EffectiveDate]"
+                      dataType="dbDate"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[EffectiveDate]"
+                      name="EffectiveDate" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ExpirationDate]"
+                      dataType="dbDate"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ExpirationDate]"
+                      name="ExpirationDate" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[IsCurrent]"
+                      dataType="bool"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[IsCurrent]"
+                      name="IsCurrent" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SCD2 DimProduct\Union All"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="Union All"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1]"
+                  name="Union All Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1].Columns[ProductID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ProductID"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1].Columns[ProductCategory]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductCategory"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategory]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductCategory]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1].Columns[ProductCategoryPortuguese]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductCategoryPortuguese"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategoryPortuguese]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductCategoryPortuguese]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1].Columns[ProductWeightGrams]"
+                      cachedDataType="i4"
+                      cachedName="ProductWeightGrams"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWeightGrams]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductWeightGrams]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1].Columns[ProductLengthCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductLengthCM"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductLengthCM]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductLengthCM]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1].Columns[ProductHeightCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductHeightCM"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductHeightCM]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductHeightCM]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1].Columns[ProductWidthCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductWidthCM"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWidthCM]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductWidthCM]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1].Columns[ProductPhotosQty]"
+                      cachedDataType="i4"
+                      cachedName="ProductPhotosQty"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductPhotosQty]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductPhotosQty]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1].Columns[EffectiveDate]"
+                      cachedDataType="dbDate"
+                      cachedName="EffectiveDate"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[EffectiveDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[EffectiveDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1].Columns[ExpirationDate]"
+                      cachedDataType="dbDate"
+                      cachedName="ExpirationDate"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ExpirationDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ExpirationDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1].Columns[IsCurrent]"
+                      cachedDataType="bool"
+                      cachedName="IsCurrent"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[IsCurrent]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[IsCurrent]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2]"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2].Columns[ProductID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ProductID"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductID]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductID]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2].Columns[ProductCategory]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductCategory"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategory]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductCategory]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2].Columns[ProductCategoryPortuguese]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ProductCategoryPortuguese"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategoryPortuguese]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductCategoryPortuguese]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2].Columns[ProductWeightGrams]"
+                      cachedDataType="i4"
+                      cachedName="ProductWeightGrams"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWeightGrams]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductWeightGrams]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2].Columns[ProductLengthCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductLengthCM"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductLengthCM]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductLengthCM]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2].Columns[ProductHeightCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductHeightCM"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductHeightCM]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductHeightCM]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2].Columns[ProductWidthCM]"
+                      cachedDataType="i4"
+                      cachedName="ProductWidthCM"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductWidthCM]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductWidthCM]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2].Columns[ProductPhotosQty]"
+                      cachedDataType="i4"
+                      cachedName="ProductPhotosQty"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ProductPhotosQty]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductPhotosQty]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2].Columns[EffectiveDate]"
+                      cachedDataType="dbDate"
+                      cachedName="EffectiveDate"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[EffectiveDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[EffectiveDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2].Columns[ExpirationDate]"
+                      cachedDataType="dbDate"
+                      cachedName="ExpirationDate"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[ExpirationDate]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ExpirationDate]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2].Columns[IsCurrent]"
+                      cachedDataType="bool"
+                      cachedName="IsCurrent"
+                      lineageId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output].Columns[IsCurrent]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[IsCurrent]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 3]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductID]"
+                      name="ProductID" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductCategory]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductCategory]"
+                      name="ProductCategory" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductCategoryPortuguese]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductCategoryPortuguese]"
+                      name="ProductCategoryPortuguese" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductWeightGrams]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductWeightGrams]"
+                      name="ProductWeightGrams" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductLengthCM]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductLengthCM]"
+                      name="ProductLengthCM" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductHeightCM]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductHeightCM]"
+                      name="ProductHeightCM" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductWidthCM]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductWidthCM]"
+                      name="ProductWidthCM" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductPhotosQty]"
+                      dataType="i4"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ProductPhotosQty]"
+                      name="ProductPhotosQty" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[EffectiveDate]"
+                      dataType="dbDate"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[EffectiveDate]"
+                      name="EffectiveDate" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ExpirationDate]"
+                      dataType="dbDate"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[ExpirationDate]"
+                      name="ExpirationDate" />
+                    <outputColumn
+                      refId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[IsCurrent]"
+                      dataType="bool"
+                      lineageId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1].Columns[IsCurrent]"
+                      name="IsCurrent" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\SCD2 DimProduct.Paths[Changing Attribute Updates Output]"
+              endId="Package\SCD2 DimProduct\OLE DB Command 2.Inputs[OLE DB Command Input]"
+              name="Changing Attribute Updates Output"
+              startId="Package\SCD2 DimProduct\SCD ProductCategory.Outputs[Changing Attribute Updates Output]" />
+            <path
+              refId="Package\SCD2 DimProduct.Paths[Derived Column Output]"
+              endId="Package\SCD2 DimProduct\OLE DB Command.Inputs[OLE DB Command Input]"
+              name="Derived Column Output"
+              startId="Package\SCD2 DimProduct\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\SCD2 DimProduct.Paths[Derived Column Output1]"
+              endId="Package\SCD2 DimProduct\Insert Destination.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\SCD2 DimProduct\Derived Column 1.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\SCD2 DimProduct.Paths[Historical Attribute Inserts Output]"
+              endId="Package\SCD2 DimProduct\Derived Column.Inputs[Derived Column Input]"
+              name="Historical Attribute Inserts Output"
+              startId="Package\SCD2 DimProduct\SCD ProductCategory.Outputs[Historical Attribute Inserts Output]" />
+            <path
+              refId="Package\SCD2 DimProduct.Paths[Inferred Member Updates Output]"
+              endId="Package\SCD2 DimProduct\OLE DB Command 1.Inputs[OLE DB Command Input]"
+              name="Inferred Member Updates Output"
+              startId="Package\SCD2 DimProduct\SCD ProductCategory.Outputs[Inferred Member Updates Output]" />
+            <path
+              refId="Package\SCD2 DimProduct.Paths[New Output]"
+              endId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 1]"
+              name="New Output"
+              startId="Package\SCD2 DimProduct\SCD ProductCategory.Outputs[New Output]" />
+            <path
+              refId="Package\SCD2 DimProduct.Paths[OLE DB Command Output]"
+              endId="Package\SCD2 DimProduct\Union All.Inputs[Union All Input 2]"
+              name="OLE DB Command Output"
+              startId="Package\SCD2 DimProduct\OLE DB Command.Outputs[OLE DB Command Output]" />
+            <path
+              refId="Package\SCD2 DimProduct.Paths[OLE DB Source Output]"
+              endId="Package\SCD2 DimProduct\SCD ProductCategory.Inputs[Slowly Changing Dimension Input]"
+              name="OLE DB Source Output"
+              startId="Package\SCD2 DimProduct\Staging Products.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\SCD2 DimProduct.Paths[Union All Output 1]"
+              endId="Package\SCD2 DimProduct\Derived Column 1.Inputs[Derived Column Input]"
+              name="Union All Output 1"
+              startId="Package\SCD2 DimProduct\Union All.Outputs[Union All Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Set ExpirationDate"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{C82BBE69-4C7A-4909-BD92-F66D7667792C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Set ExpirationDate"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{144E8C88-D6F9-4A4E-8997-C87B408F163A}"
+          SQLTask:SqlStatementSource="UPDATE old&#xA;SET    old.ExpirationDate = DATEADD(DAY, -1, new.EffectiveDate),&#xA;       old.ModifiedDate   = GETDATE()&#xA;FROM   DimProduct old&#xA;JOIN   DimProduct new&#xA;       ON  new.ProductID = old.ProductID&#xA;       AND new.IsCurrent = 1&#xA;WHERE  old.IsCurrent = 0&#xA;  AND  old.ExpirationDate = '9999-12-31';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{C29C50E3-57B9-423E-B780-77B380DC13A2}"
+      DTS:From="Package\SCD2 DimProduct"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Set ExpirationDate" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="161.6,41.6"
+          Id="Package\SCD2 DimProduct"
+          TopLeft="239.285714795091,29.0588235039406" />
+        <NodeLayout
+          Size="165.6,41.6"
+          Id="Package\Set ExpirationDate"
+          TopLeft="251.428571963797,137.647058702876" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="320.085714795091,70.6588235039406">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="14.1428571687058,66.9882351989359"
+              Start="0,0"
+              End="14.1428571687058,59.4882351989359">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.4941175994679" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.4941175994679"
+                    Point2="0,33.4941175994679"
+                    Point3="4,33.4941175994679" />
+                  <mssgle:LineSegment
+                    End="10.1428571687058,33.4941175994679" />
+                  <mssgle:CubicBezierSegment
+                    Point1="10.1428571687058,33.4941175994679"
+                    Point2="14.1428571687058,33.4941175994679"
+                    Point3="14.1428571687058,37.4941175994679" />
+                  <mssgle:LineSegment
+                    End="14.1428571687058,59.4882351989359" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\SCD2 DimProduct">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="174.4,41.6"
+          Id="Package\SCD2 DimProduct\OLE DB Command 2"
+          TopLeft="526.7,208.7" />
+        <NodeLayout
+          Size="120,41.6"
+          Id="Package\SCD2 DimProduct\Union All"
+          TopLeft="170.9,411.9" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\SCD2 DimProduct\OLE DB Command"
+          TopLeft="5.49999999999997,310.3" />
+        <NodeLayout
+          Size="174.4,41.6"
+          Id="Package\SCD2 DimProduct\OLE DB Command 1"
+          TopLeft="291.7,208.7" />
+        <NodeLayout
+          Size="157.6,41.6"
+          Id="Package\SCD2 DimProduct\Staging Products"
+          TopLeft="152.1,5.49999999999995" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\SCD2 DimProduct\SCD ProductCategory"
+          TopLeft="141.3,107.1" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\SCD2 DimProduct\Insert Destination"
+          TopLeft="149.7,615.099999999999" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\SCD2 DimProduct\Derived Column"
+          TopLeft="17.5,208.7" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\SCD2 DimProduct\Derived Column 1"
+          TopLeft="149.7,513.5" />
+        <EdgeLayout
+          Id="Package\SCD2 DimProduct.Paths[Union All Output 1]"
+          TopLeft="230.9,453.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SCD2 DimProduct.Paths[OLE DB Source Output]"
+          TopLeft="230.9,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SCD2 DimProduct.Paths[OLE DB Command Output]"
+          TopLeft="87.9,351.9">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="124.333333333333,59.9999999999998"
+              Start="0,0"
+              End="124.333333333333,52.4999999999998">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.5263157894736" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.5263157894736"
+                    Point2="0,35.5263157894736"
+                    Point3="4,35.5263157894736" />
+                  <mssgle:LineSegment
+                    End="120.333333333333,35.5263157894736" />
+                  <mssgle:CubicBezierSegment
+                    Point1="120.333333333333,35.5263157894736"
+                    Point2="124.333333333333,35.5263157894736"
+                    Point3="124.333333333333,39.5263157894736" />
+                  <mssgle:LineSegment
+                    End="124.333333333333,52.4999999999998" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SCD2 DimProduct.Paths[New Output]"
+          TopLeft="213.78,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="35.7866666666667,263.2"
+              Start="0,0"
+              End="35.7866666666667,255.7">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,138.146827394357" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,138.146827394357"
+                    Point2="0,142.146827394357"
+                    Point3="4,142.146827394357" />
+                  <mssgle:LineSegment
+                    End="31.7866666666667,142.146827394357" />
+                  <mssgle:CubicBezierSegment
+                    Point1="31.7866666666667,142.146827394357"
+                    Point2="35.7866666666667,142.146827394357"
+                    Point3="35.7866666666667,146.146827394357" />
+                  <mssgle:LineSegment
+                    End="35.7866666666667,255.7" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-9.19805338541667,147.146827394357,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SCD2 DimProduct.Paths[Inferred Member Updates Output]"
+          TopLeft="248.02,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="130.88,59.9999999999999"
+              Start="0,0"
+              End="130.88,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.8311944718657" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.8311944718657"
+                    Point2="0,26.8311944718657"
+                    Point3="4,26.8311944718657" />
+                  <mssgle:LineSegment
+                    End="126.88,26.8311944718657" />
+                  <mssgle:CubicBezierSegment
+                    Point1="126.88,26.8311944718657"
+                    Point2="130.88,26.8311944718657"
+                    Point3="130.88,30.8311944718657" />
+                  <mssgle:LineSegment
+                    End="130.88,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8.96298828125001,31.8311944718657,148.8059765625,11.658203125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SCD2 DimProduct.Paths[Historical Attribute Inserts Output]"
+          TopLeft="179.54,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-85.64,60"
+              Start="0,0"
+              End="-85.64,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.9474342928661" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.9474342928661"
+                    Point2="0,17.9474342928661"
+                    Point3="-4,17.9474342928661" />
+                  <mssgle:LineSegment
+                    End="-81.64,17.9474342928661" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-81.64,17.9474342928661"
+                    Point2="-85.64,17.9474342928661"
+                    Point3="-85.64,21.9474342928661" />
+                  <mssgle:LineSegment
+                    End="-85.64,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-117.87638671875,22.9474342928661,150.1127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SCD2 DimProduct.Paths[Derived Column Output1]"
+          TopLeft="230.9,555.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SCD2 DimProduct.Paths[Derived Column Output]"
+          TopLeft="90.9,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SCD2 DimProduct.Paths[Changing Attribute Updates Output]"
+          TopLeft="282.26,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="331.64,59.9999999999999"
+              Start="0,0"
+              End="331.64,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.947434292866" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.947434292866"
+                    Point2="0,17.947434292866"
+                    Point3="4,17.947434292866" />
+                  <mssgle:LineSegment
+                    End="327.64,17.947434292866" />
+                  <mssgle:CubicBezierSegment
+                    Point1="327.64,17.947434292866"
+                    Point2="331.64,17.947434292866"
+                    Point3="331.64,21.947434292866" />
+                  <mssgle:LineSegment
+                    End="331.64,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="87.28609375,22.947434292866,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SCD2 DimProduct\Staging Products">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\SCD2 DimProduct\SCD ProductCategory">
+    <Properties>
+      <Property>
+        <Name>SCDMetadata</Name>
+        <Value
+          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;ConnectionID&gt;{144E8C88-D6F9-4A4E-8997-C87B408F163A}&lt;/ConnectionID&gt;
+  &lt;TableName&gt;[dbo].[DimProduct]&lt;/TableName&gt;
+  &lt;InputToColumnsCollection&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Staging Products.Outputs[OLE DB Source Output].Columns[EffectiveDate]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;EffectiveDate&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Staging Products.Outputs[OLE DB Source Output].Columns[ExpirationDate]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ExpirationDate&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Staging Products.Outputs[OLE DB Source Output].Columns[IsCurrent]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;IsCurrent&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategory]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ProductCategory&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Staging Products.Outputs[OLE DB Source Output].Columns[ProductCategoryPortuguese]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ProductCategoryPortuguese&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Staging Products.Outputs[OLE DB Source Output].Columns[ProductHeightCM]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ProductHeightCM&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Staging Products.Outputs[OLE DB Source Output].Columns[ProductID]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ProductID&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Staging Products.Outputs[OLE DB Source Output].Columns[ProductLengthCM]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ProductLengthCM&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Staging Products.Outputs[OLE DB Source Output].Columns[ProductPhotosQty]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ProductPhotosQty&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Staging Products.Outputs[OLE DB Source Output].Columns[ProductWeightGrams]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ProductWeightGrams&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Staging Products.Outputs[OLE DB Source Output].Columns[ProductWidthCM]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ProductWidthCM&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+  &lt;/InputToColumnsCollection&gt;
+  &lt;GeneratedComponentsIdentificationStrings&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Derived Column&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Union All&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Derived Column 1&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Insert Destination&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command 1&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command 2&lt;/anyType&gt;
+  &lt;/GeneratedComponentsIdentificationStrings&gt;
+  &lt;FailFixedAttribute&gt;false&lt;/FailFixedAttribute&gt;
+  &lt;FailChangeAttribute&gt;false&lt;/FailChangeAttribute&gt;
+  &lt;UseStartEndDate&gt;false&lt;/UseStartEndDate&gt;
+  &lt;CurrentIndicatorColumn&gt;IsCurrent&lt;/CurrentIndicatorColumn&gt;
+  &lt;InferredIndicatorColumn /&gt;
+  &lt;ValueCurrent&gt;1&lt;/ValueCurrent&gt;
+  &lt;ValueExpired&gt;0&lt;/ValueExpired&gt;
+  &lt;StartDateColumn /&gt;
+  &lt;EndDateColumn /&gt;
+  &lt;DateVariable /&gt;
+  &lt;EnableInferredSupport&gt;true&lt;/EnableInferredSupport&gt;
+&lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
