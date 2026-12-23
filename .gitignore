@@ -21,3 +21,6 @@ venv/
 
 # Logs
 05_ETL_Logs/*
+
+#BI_files
+*.pbix
