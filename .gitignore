@@ -24,3 +24,6 @@ venv/
 
 #BI_files
 *.pbix
+
+# Ignore all hidden files and folders starting with .
+.*

@@ -1,301 +1,147 @@
-# 🛒 E-Commerce Sales Data Warehouse (ETL + Star Schema)
+# 🛒 E-Commerce Sales Data Warehouse (SSIS + SQL Server + Power BI)
 
-> **Centralized Data Warehouse and ETL System for Brazilian E-Commerce Dataset**
+> End-to-end BI project: raw CSV files → staging → star-schema data warehouse → Power BI dashboard, built entirely with free tools.
 
----
+![Dashboard](07_Presentations/Sales_Dashboard.png)
 
-## 🧠 Business Problem
+## 🧠 Business Scenario
 
-An online retail company faced challenges in managing and analyzing its sales data:
+An online marketplace keeps its sales data in separate CSV exports. This makes it hard to:
 
-- ❌ Scattered data across multiple CSV files
-- ❌ No historical tracking of prices or customer changes
-- ❌ Manual reports taking days to prepare
-- ❌ Data inconsistencies leading to wrong business decisions
+- Combine orders, customers, products and sellers in one place
+- Track how product attributes change over time
+- Get reliable KPIs (revenue, delivery performance, regional demand)
+- Re-run data loads safely without creating duplicates
 
----
+_The scenario is simulated with the public Olist Brazilian e-commerce dataset._
 
 ## 🚀 Solution
 
-Developed a **centralized Data Warehouse** and automated **ETL pipelines** that:
+- **Staging layer** that lands the raw CSV data unchanged
+- **Star-schema warehouse** with one fact table and five dimensions
+- **SSIS packages** for the full load, an incremental load and SCD Type 2
+- **ETL control database** that logs every run (start, end, status, rows, error)
+- **Power BI dashboard** for sales, product, regional and delivery questions
 
-✅ Consolidate **100,000+ orders** from **9 different sources**  
-✅ Track historical changes for customers and products (SCD Type 2)  
-✅ Automate daily incremental loads  
-✅ Reduce reporting time **from days to seconds**  
-✅ Maintain **99.9% data accuracy** through quality checks
-
----
-
-## 💼 Business Impact
-
-📊 **Sales Analysis** – Identify top products and categories in seconds  
-📈 **Trend Detection** – Reveal seasonal and monthly revenue patterns  
-👥 **Customer Insights** – Segment customers by region and behavior  
-🚚 **Operational Efficiency** – Monitor delivery and shipping KPIs
-
----
-
-## 🏗️ Technical Architecture
+## 🏗️ Architecture
 
 ```
-
-CSV Files → Staging Layer → Data Warehouse (Star Schema) → Power BI Reports
-(Extract & Validate)        (Transform + Load)             (Visualization)
-
+CSV files ──► ECommerce_Staging ──► ECommerce_DW (star schema) ──► Power BI
+ (8 files)     (raw, NVARCHAR)       1 fact + 5 dimensions
+                       ▲
+               ETL_Control (run log, watermark)
 ```
 
----
+![Star schema](01_Documentation/Screenshots/Star_Schema.png)
 
-## 🌟 Data Warehouse Design (Star Schema)
+## 🌟 Data Model
 
-| Table Type     | Tables                                                              | Description                        |
-| -------------- | ------------------------------------------------------------------- | ---------------------------------- |
-| **Fact**       | `FactSales`                                                         | 112,650 transactions               |
-| **Dimensions** | `DimDate`, `DimCustomer`, `DimProduct`, `DimSeller`, `DimGeography` | SCD Type 2 for historical tracking |
+| Type      | Table          | Notes                                        |
+| --------- | -------------- | -------------------------------------------- |
+| Fact      | `FactSales`    | One row per order item, **112,650 rows**     |
+| Dimension | `DimDate`      | 2016–2020, 1,827 days                        |
+| Dimension | `DimProduct`   | 32,951 products, **SCD Type 2** on category  |
+| Dimension | `DimCustomer`  | 99,441 customer records, linked to geography |
+| Dimension | `DimSeller`    | 3,095 sellers, linked to geography           |
+| Dimension | `DimGeography` | One row per zip prefix, 19,177 rows          |
 
-**Highlights:**
+## ⚙️ What Is Implemented
 
-- `DimCustomer`: Tracks address and region changes
-- `DimProduct`: Tracks price and category changes
-- `DimDate`: Enables time-series and trend analysis
+**1. Staging load (`Load_Staging.dtsx`)**
+Flat File → OLE DB for 8 CSV files. It truncates and reloads, so it is safe to re-run. Staging columns are `NVARCHAR` to avoid code-page conflicts with the UTF-8 source files.
 
----
+**2. Initial dimension load (`Load_Dimensions.dtsx`)**
+Loads geography, product, customer and seller. Customers and sellers use a **Lookup** to get their `GeographyKey`.
 
-## 🛠️ Technologies Used
+**3. Fact load (`Load_FactSales.dtsx`)**
+Four Lookups (date, customer, product, seller) replace business IDs with surrogate keys. A missing key fails the package instead of loading wrong data. Derived metrics: `TotalAmount`, `DeliveryDays`, `IsLateDelivery`.
 
-| Component       | Technology                                  |
-| --------------- | ------------------------------------------- |
-| Database        | SQL Server 2022 (Developer Edition)         |
-| ETL Tool        | SSIS (SQL Server Integration Services)      |
-| Data Source     | Olist Brazilian E-Commerce Dataset (Kaggle) |
-| Version Control | Git & GitHub                                |
-| Reporting       | Power BI                                    |
+**4. SCD Type 2 (`Load_DimProduct_SCD2.dtsx`)**
+A category change expires the old row (`IsCurrent = 0`, `ExpirationDate` set) and inserts a new current row. Weight and size changes overwrite the existing row (Type 1). Demo script: `06_Testing/Test_Results/SCD Type 2 Demo on DimProduct.sql`.
 
----
+![SCD Type 2 before and after](01_Documentation/Screenshots/SCD2_Before_After.png)
 
-## ⚙️ Key Features Implemented
+**5. Incremental load (`Load_FactSales_Incremental.dtsx`)**
+A watermark in `ETL_Control` stores the newest loaded order date. Each run first removes rows after the watermark, then loads only newer orders and moves the watermark forward. Re-runs never create duplicates.
 
-### 🧩 1. Slowly Changing Dimensions (SCD Type 2)
+**6. Master package and logging (`Master_Package.dtsx`)**
+Runs staging → dimensions → facts as a full load. Every run is written to `ETL_Control.ETL_Log`, and an `OnError` handler records failures with the error message.
 
-Tracks historical changes in product prices and customer locations:
+![Master package](01_Documentation/Screenshots/Master_Package.png)
+
+## ✅ Validation (measured)
+
+| Check                              | Result                                                                                            |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Fact rows vs source order items    | 112,650 = 112,650                                                                                 |
+| Item revenue, staging vs warehouse | 13,591,643.70 = 13,591,643.70                                                                     |
+| Orphan product keys in `FactSales` | 0                                                                                                 |
+| Customers without a geography      | 0                                                                                                 |
+| **Full load** (`Master_Package`)   | **14 seconds**, 112,650 rows, logged as Success                                                   |
+| **Incremental load**               | ~1.3 seconds; the first run loaded only rows after the watermark and the second run loaded 0 rows |
+
+The load is fast because the dataset is small and everything runs on one local machine. Test scripts are in `06_Testing/Test_Results/`.
+
+![Validation results](01_Documentation/Screenshots/Validation.png)
+
+| SCD Type 2 package                                         | Incremental load                                                 | ETL run log                                           |
+| ---------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------- |
+| ![](01_Documentation/Screenshots/Load_DimProduct_SCD2.png) | ![](01_Documentation/Screenshots/Load_FactSales_Incremental.png) | ![](01_Documentation/Screenshots/ETL_Log_Success.png) |
+
+## 📊 Business Results
+
+Taken from the warehouse (item price, all order statuses):
+
+**Top 5 product categories by revenue**
+
+| Category              | Revenue      |
+| --------------------- | ------------ |
+| health_beauty         | 1,258,681.34 |
+| watches_gifts         | 1,205,005.68 |
+| bed_bath_table        | 1,036,988.68 |
+| sports_leisure        | 988,048.97   |
+| computers_accessories | 911,954.32   |
+
+**Top 5 states by orders**
+
+| State | Orders | Revenue      |
+| ----- | ------ | ------------ |
+| SP    | 41,375 | 5,202,955.05 |
+| RJ    | 12,762 | 1,824,092.67 |
+| MG    | 11,544 | 1,585,308.03 |
+| RS    | 5,443  | 752,498.89   |
+| PR    | 4,985  | 682,022.90   |
+
+São Paulo alone accounts for about 42% of all orders (41,375 of 98,666).
+
+**Volumes:** 98,666 distinct orders, 96,096 unique customers (99,441 customer-order records), 3,095 sellers, 32,951 products.
+
+### Queries used
 
 ```sql
-ProductKey | ProductName | Price | EffectiveDate | ExpirationDate | IsCurrent
------------|--------------|-------|----------------|----------------|-----------
-1001       | Laptop       | 800   | 2024-01-01     | 2024-06-30     | 0
-1001       | Laptop       | 750   | 2024-07-01     | 9999-12-31     | 1
-```
-
----
-
-### ⚡ 2. Incremental Loading
-
-Only new or changed records are processed — reducing load time by **80%**
-
-- Full Load: ~15 minutes
-- Incremental Load: ~3 minutes
-
----
-
-### 🧹 3. Data Quality Framework
-
-Ensures reliability and trust in reporting:
-
-- Null value detection & cleaning
-- Referential integrity validation
-- Duplicate prevention logic
-- Error logging and recovery framework
-
----
-
-### 🧾 4. ETL Control & Monitoring
-
-Each ETL execution tracks:
-
-- Start & End timestamps
-- Rows processed per table
-- Success/Failure status
-- Error messages & logs
-
----
-
-## 💡 Business Questions Answered
-
-**Q1.** What are the top 5 product categories by revenue?
-
-```sql
-SELECT TOP 5
-    p.ProductCategory,
-    SUM(f.TotalAmount) AS Revenue,
-    COUNT(DISTINCT f.OrderKey) AS Orders
+-- Top 5 categories by revenue
+SELECT TOP 5 p.ProductCategory, SUM(f.Price) AS Revenue
 FROM FactSales f
-JOIN DimProduct p ON f.ProductKey = p.ProductKey
-WHERE p.IsCurrent = 1
+JOIN DimProduct p ON p.ProductKey = f.ProductKey
 GROUP BY p.ProductCategory
 ORDER BY Revenue DESC;
-```
 
-➡️ _Result:_ Health & Beauty, Watches, Bed/Bath/Table, Sports/Leisure, Computers
-
----
-
-**Q2.** What’s our monthly revenue trend?
-
-```sql
-SELECT
-    d.Year,
-    d.MonthName,
-    SUM(f.TotalAmount) AS Revenue,
-    COUNT(DISTINCT f.CustomerKey) AS UniqueCustomers
+-- Top 5 states by orders
+SELECT TOP 5 g.State, COUNT(DISTINCT f.OrderID) AS Orders, SUM(f.Price) AS Revenue
 FROM FactSales f
-JOIN DimDate d ON f.DateKey = d.DateKey
-GROUP BY d.Year, d.Month, d.MonthName
-ORDER BY d.Year, d.Month;
-```
-
-➡️ _Result:_ Revenue grew **45%** from Jan 2017 → Dec 2018
-
----
-
-**Q3.** Which states generate the most orders?
-
-```sql
-SELECT
-    g.State,
-    COUNT(DISTINCT f.OrderKey) AS TotalOrders,
-    SUM(f.TotalAmount) AS Revenue
-FROM FactSales f
-JOIN DimCustomer c ON f.CustomerKey = c.CustomerKey
-JOIN DimGeography g ON c.GeographyKey = g.GeographyKey
-WHERE c.IsCurrent = 1
+JOIN DimCustomer c  ON c.CustomerKey = f.CustomerKey
+JOIN DimGeography g ON g.GeographyKey = c.GeographyKey
 GROUP BY g.State
-ORDER BY TotalOrders DESC;
+ORDER BY Orders DESC;
 ```
 
-➡️ _Result:_ **São Paulo (SP)** leads with **41,746 orders**
+## 📈 Dashboard
 
----
+Power BI report on top of the warehouse: revenue and order KPIs, monthly revenue trend, top product categories, orders and delivery time by state, and late-delivery rate.
+Files: `07_Presentations/Sales_Dashboard.pdf` and `.png`. The `.pbix` is excluded from Git.
 
-## 📈 Project Metrics
+## 🛠️ Technologies
 
-| Metric           | Value                      |
-| ---------------- | -------------------------- |
-| Orders Processed | **112,650**                |
-| Unique Customers | **99,441**                 |
-| Sellers          | **3,095**                  |
-| Unique Products  | **32,951**                 |
-| Geo Coordinates  | **1M+**                    |
-| ETL Runtime      | **12 minutes (full load)** |
+SQL Server 2022 Developer · SSIS (Visual Studio 2022) · SSMS · T-SQL · Power BI Desktop · DAX · Git/GitHub
 
----
-
-## 🔧 ETL Pipeline Overview
-
-### 🧱 **Package 1: Load_Dimensions.dtsx**
-
-Loads all dimensions with SCD Type 2 logic:
-
-- DimDate (2016–2020)
-- DimCustomer (location changes)
-- DimProduct (price/category changes)
-- DimSeller, DimGeography
-
----
-
-### ⚙️ **Package 2: Load_FactSales.dtsx**
-
-- Extracts and cleans order data
-- Looks up dimension surrogate keys
-- Calculates derived fields (e.g., `TotalAmount = Price + Freight`)
-- Loads `FactSales` with error handling
-
----
-
-### 🔁 **Package 3: Load_Incremental.dtsx**
-
-- Uses watermark table for delta detection
-- Processes only new/updated rows
-- Updates ETL control logs
-
----
-
-## 🧠 Performance Optimizations
-
-✅ Clustered indexes on all PKs
-✅ Non-clustered indexes on FKs and date columns
-✅ Partitioning by `DateKey` (per year)
-✅ SSIS Bulk Insert for high-speed loads
-✅ Optimized queries (reduced avg. query time **45s → 2s**)
-
----
-
-## 🧩 Data Quality Metrics
-
-| Metric       | Value        |
-| ------------ | ------------ |
-| Completeness | 99.8%        |
-| Accuracy     | 99.9%        |
-| Consistency  | 100%         |
-| Timeliness   | Daily @ 2 AM |
-
----
-
-## 🗂️ Project Structure
-
-```
-📁 01_Documentation/       → Architecture diagrams, data dictionary
-📁 02_Source_Data/         → Raw CSV files from Kaggle
-📁 03_Database_Scripts/    → DDL, DML, business queries
-📁 04_SSIS_Packages/       → ETL packages (.dtsx)
-📁 05_ETL_Logs/            → Execution logs
-📁 06_Testing/             → Test cases & results
-📁 07_Presentations/       → Slides for portfolio/demo
-```
-
----
-
-## 🧭 How to Run
-
-1. **Setup Database**
-   Run all scripts in `03_Database_Scripts/` (in order).
-2. **Configure SSIS**
-   Update connection strings for your environment.
-3. **Run ETL**
-   Execute `Master_Package.dtsx` for full load.
-4. **Automate**
-   Schedule incremental loads via **SQL Server Agent**.
-
----
-
-## 🔮 Future Enhancements
-
-- [ ] Integrate **Azure Data Factory** for orchestration
-- [ ] Add **real-time streaming** via Azure Event Hub
-- [ ] Build **Power BI dashboards** on top of DW
-- [ ] Implement **CDC (Change Data Capture)**
-- [ ] Add **data lineage tracking** and audit layer
-
----
-
-## 👤 Author
-
-**Eslam Shaban**
-📊 BI Developer | Data Engineer
-
-📧 **[eslamshaban170@gmail.com](mailto:eslamshaban170@gmail.com)**
-💼 [LinkedIn](https://www.linkedin.com/in/eslamshaban7/)
-💻 [GitHub](https://github.com/Eslam-Shaban-17)
-
----
-
-## 📚 Dataset Source
-
-**Brazilian E-Commerce Public Dataset by Olist**
-🔗 [Kaggle Link](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
-
----
-
-⭐ **If you found this project helpful, please star this repository!**
-
-_Last Updated: October 2025_
+##
